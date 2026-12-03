@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Java 21
-- Node.js 20 (use `nvm use 20`)
+- Node.js 22 (use `nvm use 22`)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - A running Valtimo instance (v13.29+)
 - A running Hasura instance connected to a PostgreSQL database (the [Hasura Plugin](https://github.com/generiekzaakafhandelcomponent/gzac-plugin-hasura) handles this)
