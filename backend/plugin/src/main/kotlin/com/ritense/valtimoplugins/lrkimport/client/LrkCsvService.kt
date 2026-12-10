@@ -31,14 +31,16 @@ class LrkCsvService(
         val bytes = downloadWithRetry(csvUrl)
 
         var csvText = String(bytes, Charsets.ISO_8859_1)
-        if (csvText.startsWith("﻿")) csvText = csvText.substring(1)
+        if (csvText.startsWith("\uFEFF")) csvText = csvText.substring(1)
 
-        val format = CSVFormat.DEFAULT.builder()
-            .setDelimiter(';')
-            .setHeader()
-            .setSkipHeaderRecord(true)
-            .setTrim(true)
-            .build()
+        val format =
+            CSVFormat.DEFAULT
+                .builder()
+                .setDelimiter(';')
+                .setHeader()
+                .setSkipHeaderRecord(true)
+                .setTrim(true)
+                .build()
 
         return CSVParser.parse(StringReader(csvText), format).use { parser ->
             parser.map { row ->
@@ -71,12 +73,18 @@ class LrkCsvService(
         for (attempt in 1..MAX_DOWNLOAD_ATTEMPTS) {
             try {
                 logger.info { "Downloading LRK CSV from $csvUrl (attempt $attempt/$MAX_DOWNLOAD_ATTEMPTS)" }
-                return restClient.get().uri(csvUrl).retrieve().body(ByteArray::class.java)
+                return restClient
+                    .get()
+                    .uri(csvUrl)
+                    .retrieve()
+                    .body(ByteArray::class.java)
                     ?: throw IllegalStateException("No response from $csvUrl")
             } catch (e: Exception) {
                 lastException = e
                 if (attempt < MAX_DOWNLOAD_ATTEMPTS) {
-                    logger.warn { "Download attempt $attempt/$MAX_DOWNLOAD_ATTEMPTS failed: ${e.message}. Retrying in ${delayMs}ms" }
+                    logger.warn {
+                        "Download attempt $attempt/$MAX_DOWNLOAD_ATTEMPTS failed: ${e.message}. Retrying in ${delayMs}ms"
+                    }
                     Thread.sleep(delayMs)
                     delayMs *= 2
                 }
