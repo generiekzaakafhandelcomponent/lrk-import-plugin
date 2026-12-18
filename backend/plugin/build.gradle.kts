@@ -37,7 +37,7 @@ dependencies {
     compileOnly("org.springframework.boot:spring-boot-starter-web")
 
     compileOnly("io.github.oshai:kotlin-logging:$kotlinLoggingVersion")
-    implementation("org.apache.commons:commons-csv:1.11.0")
+    implementation("org.apache.commons:commons-csv:1.14.1")
 
     // Testing
     testImplementation("com.ritense.valtimo:plugin-valtimo")

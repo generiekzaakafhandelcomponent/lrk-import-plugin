@@ -25,7 +25,6 @@ import org.springframework.web.client.RestClient
 
 @AutoConfiguration
 class LrkImportAutoConfiguration {
-
     @Bean
     fun lrkImportRestClient(): RestClient = RestClient.create()
 

@@ -31,7 +31,9 @@ private val logger = KotlinLogging.logger {}
 @Plugin(
     key = "lrk-import-plugin",
     title = "LrkImport Plugin",
-    description = "Downloads LRK CSV data from given URL and stores it in batched process variables for import with Hasura",
+    description =
+        "Downloads LRK CSV data from given URL and stores it in batched process variables " +
+            "for import with Hasura",
 )
 open class LrkImportPlugin(
     private val lrkCsvService: LrkCsvService,
@@ -39,7 +41,9 @@ open class LrkImportPlugin(
     @PluginAction(
         key = "download-lrk-data",
         title = "Download LRK Data",
-        description = "Downloads LRK CSV, filters by CBS codes, transforms records and stores them in batched process variables",
+        description =
+            "Downloads LRK CSV, filters by CBS codes, transforms records and stores them in batched " +
+                "process variables",
         activityTypes = [SERVICE_TASK_START],
     )
     open fun downloadLrkData(
@@ -59,11 +63,12 @@ open class LrkImportPlugin(
         val voorzieningen = mutableListOf<Map<String, Any?>>()
 
         for (record in filtered) {
-            val houderId = if (record.typeOko == "VGO" && record.kvkNummerHouder.isEmpty()) {
-                record.lrkId
-            } else {
-                record.kvkNummerHouder
-            }
+            val houderId =
+                if (record.typeOko == "VGO" && record.kvkNummerHouder.isEmpty()) {
+                    record.lrkId
+                } else {
+                    record.kvkNummerHouder
+                }
 
             houderMap.putIfAbsent(
                 houderId,
